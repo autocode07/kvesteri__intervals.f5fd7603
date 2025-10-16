@@ -1,0 +1,21 @@
+language: python
+sudo: required
+dist: xenial
+
+python:
+  - 3.5
+  - 3.6
+  - 3.7
+  - pypy
+  - pypy3
+install:
+  - pip install -e ".[test]"
+script:
+  - if [[ $TRAVIS_PYTHON_VERSION == 2.7 ]];
+    then
+        py.test --doctest-modules --doctest-glob="*.rst" --ignore setup.py;
+    else
+        isort --recursive --diff intervals tests && isort --recursive --check-only intervals tests
+        flake8 intervals tests
+        py.test;
+    fi
