@@ -423,7 +423,8 @@ class AbstractInterval(object):
 
     @coerce_interval
     def __ge__(self, other):
-        return self == other or self > other
+        """TODO: Implement this function"""
+        pass
 
     @coerce_interval
     def __le__(self, other):
