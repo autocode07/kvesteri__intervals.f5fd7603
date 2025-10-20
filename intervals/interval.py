@@ -772,16 +772,6 @@ class IntervalFactory(object):
     ]
 
     def __call__(self, bounds, lower_inc=None, upper_inc=None, step=None):
-        for interval_class in self.interval_classes:
-            try:
-                return interval_class(
-                    bounds,
-                    lower_inc=lower_inc,
-                    upper_inc=upper_inc,
-                    step=step
-                )
-            except (IntervalException, TypeError):
-                pass
         raise IntervalException(
             'Could not initialize interval.'
         )
