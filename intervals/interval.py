@@ -245,15 +245,6 @@ class AbstractInterval(object):
         )
 
     @classmethod
-    def at_least(cls, lower_bound, **kwargs):
-        return cls(
-            [lower_bound, inf],
-            lower_inc=True,
-            upper_inc=False,
-            **kwargs
-        )
-
-    @classmethod
     def less_than(cls, upper_bound, **kwargs):
         return cls(
             [-inf, upper_bound],
@@ -311,10 +302,6 @@ class AbstractInterval(object):
 
     def coerce_obj(self, obj):
         return self.type(obj)
-
-    @property
-    def lower(self):
-        return self._lower
 
     @lower.setter
     def lower(self, value):
@@ -374,14 +361,6 @@ class AbstractInterval(object):
 
         """
         return self.lower_inc and self.upper_inc
-
-    def __str__(self):
-        return '%s%s,%s%s' % (
-            '[' if self.lower_inc else '(',
-            str(self.lower) if not is_infinite(self.lower) else '',
-            ' ' + str(self.upper) if not is_infinite(self.upper) else '',
-            ']' if self.upper_inc else ')'
-        )
 
     def equals(self, other):
         return (
@@ -464,20 +443,6 @@ class AbstractInterval(object):
         return abs(self.upper - self.lower)
 
     @property
-    def radius(self):
-        if self.length == inf:
-            return inf
-        return float(self.length) / 2
-
-    @property
-    def degenerate(self):
-        """
-        An interval is considered degenerate if it only contains one item or
-        if it is empty.
-        """
-        return self.upper == self.lower
-
-    @property
     def empty(self):
         if self.discrete and not self.degenerate:
             return (
@@ -544,22 +509,6 @@ class AbstractInterval(object):
         ])
 
     @coerce_interval
-    def glb(self, other):
-        """
-        Return the greatest lower bound for given intervals.
-
-        :param other: AbstractInterval instance
-        """
-        return self.__class__(
-            [
-                min(self.lower, other.lower),
-                min(self.upper, other.upper)
-            ],
-            lower_inc=self.lower_inc if self < other else other.lower_inc,
-            upper_inc=self.upper_inc if self > other else other.upper_inc,
-        )
-
-    @coerce_interval
     def lub(self, other):
         """
         Return the least upper bound for given intervals.
@@ -584,15 +533,6 @@ class AbstractInterval(object):
         :param other: AbstractInterval instance
         """
         return self & other
-
-    @coerce_interval
-    def sup(self, other):
-        """
-        Return the supremum of given intervals. This is the same as union.
-
-        :param other: AbstractInterval instance
-        """
-        return self | other
 
     @coerce_interval
     def __rsub__(self, other):
@@ -660,26 +600,6 @@ class AbstractInterval(object):
             [lower, upper],
             lower_inc=lower_inc,
             upper_inc=upper_inc
-        )
-
-    def is_connected(self, other):
-        """
-        Returns ``True`` if there exists a (possibly empty) range which is
-        enclosed by both this range and other.
-
-        Examples:
-
-        * [1, 3] and [5, 7] are not connected
-        * [5, 7] and [1, 3] are not connected
-        * [2, 4) and [3, 5) are connected, because both enclose [3, 4)
-        * [1, 3) and [3, 5) are connected, because both enclose the empty range
-          [3, 3)
-        * [1, 3) and (3, 5) are not connected
-        """
-        return self.upper > other.lower and other.upper > self.lower or (
-            self.upper == other.lower and (self.upper_inc or other.lower_inc)
-        ) or (
-            self.lower == other.upper and (self.lower_inc or other.upper_inc)
         )
 
 
