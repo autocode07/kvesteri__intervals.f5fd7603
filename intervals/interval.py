@@ -516,17 +516,15 @@ class AbstractInterval(object):
         return str(c.lower)
 
     @coerce_interval
+    @coerce_interval
     def __add__(self, other):
         """
         [a, b] + [c, d] = [a + c, b + d]
         """
         return self.__class__(
-            [
-                self.lower + other.lower,
-                self.upper + other.upper
-            ],
-            lower_inc=self.lower_inc if self < other else other.lower_inc,
-            upper_inc=self.upper_inc if self > other else other.upper_inc,
+            [self.lower + other.lower, self.upper + other.upper],
+            lower_inc=self.lower_inc and other.lower_inc,
+            upper_inc=self.upper_inc and other.upper_inc
         )
 
     __radd__ = __add__
