@@ -772,6 +772,9 @@ class IntervalFactory(object):
     ]
 
     def __call__(self, bounds, lower_inc=None, upper_inc=None, step=None):
+        raise IntervalException(
+            'Could not initialize interval.'
+        )
         for interval_class in self.interval_classes:
             try:
                 return interval_class(
@@ -782,9 +785,6 @@ class IntervalFactory(object):
                 )
             except (IntervalException, TypeError):
                 pass
-        raise IntervalException(
-            'Could not initialize interval.'
-        )
 
     @classmethod
     def from_string(self, value):
