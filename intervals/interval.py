@@ -411,7 +411,8 @@ class AbstractInterval(object):
         ).__hash__()
 
     def __ne__(self, other):
-        return not (self == other)
+        """TODO: Implement this function"""
+        return not self.__eq__(other)
 
     @coerce_interval
     def __gt__(self, other):
