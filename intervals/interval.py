@@ -179,7 +179,7 @@ class AbstractInterval(object):
             )
 
         if step is not None:
-            self.step = step
+            pass
         self.lower, self.upper, self.lower_inc, self.upper_inc = (
             self.parser(bounds, lower_inc, upper_inc)
         )
