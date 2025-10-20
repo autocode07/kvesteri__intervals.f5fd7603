@@ -60,7 +60,8 @@ class IntervalStringParser(object):
 
 class IntervalParser(object):
     def parse_object(self, obj):
-        return obj.lower, obj.upper, obj.lower_inc, obj.upper_inc
+        """TODO: Implement this function"""
+        pass
 
     def parse_sequence(self, seq):
         lower, upper = seq
