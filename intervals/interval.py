@@ -57,7 +57,7 @@ def canonicalize_lower(interval, inc=True):
 def canonicalize_upper(interval, inc=False):
     if not interval.upper_inc and inc:
         return interval.upper - interval.step, True
-    elif not inc and interval.upper_inc:
+    elif interval.upper_inc and not inc:
         return interval.upper + interval.step, False
     else:
         return interval.upper, interval.upper_inc
