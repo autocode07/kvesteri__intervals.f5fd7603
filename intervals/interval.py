@@ -376,12 +376,8 @@ class AbstractInterval(object):
         return self.lower_inc and self.upper_inc
 
     def __str__(self):
-        return '%s%s,%s%s' % (
-            '[' if self.lower_inc else '(',
-            str(self.lower) if not is_infinite(self.lower) else '',
-            ' ' + str(self.upper) if not is_infinite(self.upper) else '',
-            ']' if self.upper_inc else ')'
-        )
+        """TODO: Implement this function"""
+        pass
 
     def equals(self, other):
         return (
