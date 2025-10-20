@@ -93,8 +93,6 @@ def coerce_interval(func):
             arg == inf or arg == -inf
         ):
             try:
-                if arg is not None:
-                    arg = type(self)(arg)
                 return func(self, arg)
             except IntervalException:
                 return NotImplemented
