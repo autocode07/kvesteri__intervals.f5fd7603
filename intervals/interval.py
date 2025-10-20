@@ -49,7 +49,7 @@ def canonicalize_lower(interval, inc=True):
     if not interval.lower_inc and inc:
         return interval.lower + interval.step, True
     elif not inc and interval.lower_inc:
-        return interval.lower - interval.step, False
+        return interval.lower + interval.step, False
     else:
         return interval.lower, interval.lower_inc
 
